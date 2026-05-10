@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>A Letter For You</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+overflow:hidden;
+background:
+radial-gradient(circle at top,#2e2b45,#111320 70%);
+font-family:"Georgia",serif;
+padding:20px;
+color:white;
+}
+
+/* INTRO */
+
+.intro{
+text-align:center;
+max-width:500px;
+animation:fadeIn 2s ease;
+}
+
+.intro h1{
+font-size:42px;
+letter-spacing:2px;
+margin-bottom:15px;
+font-weight:normal;
+}
+
+.intro p{
+opacity:.8;
+line-height:1.7;
+font-size:17px;
+margin-bottom:25px;
+}
+
+.btn{
+padding:14px 28px;
+border:none;
+border-radius:40px;
+background:#f5f1e8;
+color:#222;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+
+.btn:hover{
+transform:scale(1.05);
+background:white;
+}
+
+/* LETTER */
+
+.letter-wrapper{
+display:none;
+justify-content:center;
+align-items:center;
+width:100%;
+animation:fadeIn 1.2s ease;
+}
+
+.letter{
+position:relative;
+width:92%;
+max-width:650px;
+max-height:85vh;
+
+padding:40px 30px 40px 75px;
+
+background:
+repeating-linear-gradient(
+to bottom,
+#f7f1e3 0px,
+#f7f1e3 33px,
+#d6d6d6 34px
+);
+
+border-radius:14px;
+
+box-shadow:
+0 25px 45px rgba(0,0,0,.45),
+0 0 50px rgba(255,255,255,.04);
+
+overflow-y:auto;
+overflow-x:hidden;
+
+font-family:"Courier New",monospace;
+font-size:1.15rem;
+line-height:2.1;
+color:#444;
+
+transform:rotate(-1deg);
+
+animation:floatPaper 5s ease-in-out infinite;
+padding-left:75px;
+  }
+
+
+/* NOTE HOLES */
+
+/* NOTEBOOK HOLES */
+
+.letter::before{
+content:"";
+position:absolute;
+
+top:-10px;
+bottom:-10px;
+left:10px;
+
+width:24px;
+
+background:
+repeating-radial-gradient(
+circle at center,
+#161625 0px,
+#161625 7px,
+transparent 8px,
+transparent 42px
+);
+
+background-size:24px 42px;
+
+z-index:5;
+pointer-events:none;
+}
+
+/* RED NOTE LINE */
+
+.letter::after{
+content:"";
+position:absolute;
+
+top:0;
+bottom:0;
+left:42px;
+
+width:2px;
+
+background:rgba(255,80,80,.35);
+
+box-shadow:
+0 0 6px rgba(255,0,0,.15);
+
+z-index:4;
+pointer-events:none;
+}
+/* TEXT */
+
+#typedText{
+white-space:pre-wrap;
+word-break:break-word;
+}
+
+/* SIGNATURE */
+
+.signature{
+margin-top:20px;
+width:140px;
+opacity:.9;
+display:block;
+margin-left:auto;
+transform:rotate(-4deg);
+filter:drop-shadow(0 3px 3px rgba(0,0,0,.2));
+}
+
+/* VIGNETTE */
+
+.vignette{
+position:fixed;
+inset:0;
+pointer-events:none;
+background:
+radial-gradient(circle,transparent 45%,rgba(0,0,0,.6));
+}
+
+/* MUSIC BUTTON */
+
+.music-btn{
+position:fixed;
+top:20px;
+right:20px;
+width:52px;
+height:52px;
+border:none;
+border-radius:50%;
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(8px);
+color:white;
+font-size:22px;
+cursor:pointer;
+display:none;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes floatPaper{
+0%,100%{
+transform:rotate(-1deg) translateY(0px);
+}
+50%{
+transform:rotate(-1deg) translateY(-8px);
+}
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+.intro h1{
+font-size:32px;
+}
+
+.letter{
+font-size:1rem;
+line-height:1.9;
+padding:30px 20px 30px 60px;
+}
+
+.signature{
+width:100px;
+}
+
+}
+</style>
+</head>
+<body>
+
+<div class="intro" id="intro">
+
+<h1>A Letter For You</h1>
+
+<p>
+i hope you read this
+</p>
+
+<button class="btn" onclick="openLetter()">
+Read Letter
+</button>
+
+</div>
+
+<div class="letter-wrapper" id="letterWrapper">
+
+<div class="letter">
+
+<p id="typedText"></p>
+
+<img src="IMG_20260510_121810.png" class="signature">
+
+</div>
+
+</div>
+
+<button class="music-btn" id="musicBtn">
+♫
+</button>
+
+<div class="vignette"></div>
+
+<!-- MUSIC -->
+<audio id="bgm" loop>
+<source src="AhaConvert_lv_0_20260510120603.mp3" type="audio/mp3">
+</audio>
+
+<!-- TYPEWRITER SOUND -->
+<audio id="typeSound">
+<source src="type.mp3" type="audio/mp3">
+</audio>
+
+<script>
+const message =
+`I just want you to know i love talking to you everyday and you always be my favorite person to annoy, maybe I'm not your favorite friend, but I am always happy for having a friend like you,love you twin♥️
+
+Anyway,
+I hope you're doing okay,
+even though we’re not in each other’s lives anymore.`;
+
+const typedText=document.getElementById("typedText");
+const intro=document.getElementById("intro");
+const wrapper=document.getElementById("letterWrapper");
+
+const bgm=document.getElementById("bgm");
+const typeSound=document.getElementById("typeSound");
+const musicBtn=document.getElementById("musicBtn");
+
+let musicPlaying=false;
+
+function openLetter(){
+
+intro.style.display="none";
+wrapper.style.display="flex";
+musicBtn.style.display="block";
+
+bgm.volume=0.4;
+
+bgm.play().catch(()=>{});
+
+musicPlaying=true;
+
+let i=0;
+
+function typing(){
+
+if(i<message.length){
+
+typedText.innerHTML+=message.charAt(i);
+
+typeSound.currentTime=0;
+typeSound.volume=0.15;
+typeSound.play().catch(()=>{});
+
+i++;
+
+let speed = Math.random() * 80 + 40;
+setTimeout(typing,speed);
+
+}
+
+}
+
+typing();
+}
+
+/* MUSIC TOGGLE */
+
+musicBtn.addEventListener("click",()=>{
+
+if(musicPlaying){
+bgm.pause();
+musicBtn.innerHTML="🔇";
+}else{
+bgm.play();
+musicBtn.innerHTML="♫";
+}
+
+musicPlaying=!musicPlaying;
+
+});
+</script>
+
+</body>
+</html>
